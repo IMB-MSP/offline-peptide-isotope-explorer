@@ -1,0 +1,11 @@
+{
+ "schemaVersion":1,"toolId":"offline-peptide-isotope-explorer","appVersion":"0.4.4",
+ "engine":{"id":"imb-msp-isotope-explorer","version":"0.3.0"},
+ "sourceRevision":null,"releaseTag":null,
+ "referenceData":[{"id":"ion-and-spacing","snapshot":"local-1",
+ "source":"IMB_MSP_Isotope_Viewer_v1_4_Theoretical_Mass_Error.html",
+ "sha256":"fb25e4d751f026e59913c2a074ca6cf2bd2ed42ef08f66a23aa87e708019736f",
+ "acquired":"2026-12-22","upstreamDate":null,"licence":null,
+ "transformation":"Copied PROTON and ISOTOPE verbatim in Da",
+ "proton":1.007276466621,"spacing":1.00335483507}]
+}

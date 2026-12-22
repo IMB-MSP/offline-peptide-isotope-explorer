@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Offline Peptide Isotope Explorer · IMB-MSP</title>
+<style>/*CSS*/</style></head>
+<body>
+<header><div><small>IMB-MSP &nbsp; / &nbsp; Scientific Tools</small><h1>Peptide Isotope Explorer</h1></div>
+<div>Offline · Local data only<br><button id="version"></button></div></header>
+<dialog id="about"><h2>Software &amp; references</h2><pre id="metadata"></pre><button id="close">Close</button></dialog>
+<main>
+<details id="inputBox" open><summary id="sourceLabel">XY spectrum</summary>
+<form id="settings" novalidate>
+<div><label for="file">Open a text file or paste m/z and intensity</label>
+<input type="file" id="file" accept=".txt,.csv,.xy,.dat,.tsv">
+<textarea id="xy" rows="4" spellcheck="false" aria-label="Paste XY spectrum" placeholder="m/z          intensity&#10;1001.00928   1750"></textarea></div>
+<div><label for="mass">Expected neutral monoisotopic mass (Da) <span>Optional</span></label>
+<input id="mass" placeholder="Leave blank to explore" inputmode="decimal">
+<details id="advanced"><summary id="options">Settings · Profile XY</summary>
+<label>Data type<select id="mode"><option value="profile">Profile · continuous trace</option><option value="centroid">Centroid · peak list</option></select></label>
+<div class="row"><label>From (z)<input id="from" type="number" value="2"></label><label>To (z)<input id="to" type="number" value="10"></label></div>
+<div class="row"><label>Threshold (%)<input id="pct" type="number" value="1" step="any"></label><label>Tolerance (± ppm)<input id="tol" type="number" value="5" step="any"></label></div>
+<p>Threshold is relative to the strongest peak. Up to 400,000 rows and 35 MB.</p>
+</details>
+<button class="primary" id="run">Explore spectrum</button>
+<div class="line"><button type="button" id="demo">Load 4 kDa example</button><button type="button" id="weak">Try 9 kDa</button><button type="button" id="clear">Clear</button></div></div>
+</form></details>
+<div id="error" role="alert"></div>
+<section id="work" hidden>
+<div class="line controls"><strong id="stats" role="status"></strong>
+<select id="sort" aria-label="Sort clusters"><option value="low">Increasing m/z</option><option value="high">Decreasing m/z</option><option value="strong">Strongest signal</option><option id="best" value="best">Best mass agreement</option></select>
+<details><summary>Display</summary><label><input type="checkbox" id="labels" checked> Peak labels</label><label><input type="checkbox" id="same"> Shared intensity scale</label></details>
+<details><summary>Export</summary><button id="pdf">Print / Save PDF</button><button id="copy">Copy results</button><button id="save">Save JSON</button>
+<label>Sample or report notes<textarea id="sample" maxlength="300" rows="2"></textarea></label><small>For PDF choose A4 portrait, turn off browser headers and select Save as PDF.</small></details></div>
+<small id="copied" role="status"></small><textarea id="manualCopy" hidden readonly aria-label="Copy table"></textarea>
+<div id="plots"></div></section>
+<details id="guide"><summary>How to interpret a spectrum</summary>
+<ol>
+<li><b>Check where the spectrum came from.</b> For LC–MS, compare scans from the leading edge, apex and trailing edge of the chromatographic peak. A broad averaging window can include ions from neighbouring peaks. Try a narrower interval around the apex.</li>
+<li><b>Find a clear isotope cluster.</b> Start with several well-resolved peaks at regular intervals. Look for shoulders, overlapping clusters or noise before assigning a charge.</li>
+<li><b>Confirm charge.</b> Open Inspect peaks &amp; calculations and choose Measure Δm/z. Select two adjacent peaks from the same isotope cluster. Check several consecutive pairs. Estimate z ≈ 1.003355 / Δ(m/z). Spacings of 0.50168, 0.33445 and 0.25084 suggest 2+, 3+ and 4+. Skipping one isotope can halve the estimate. Edit Charge only if the evidence supports a change.</li>
+<li><b>Locate M₀.</b> The dot marks the provisional assignment. Look one isotope spacing to its left for a weaker peak. The tallest peak and even the first detected peak can be heavier isotopes. Click a peak to test it as M₀. If the leading signal is unclear, leave the assignment uncertain.</li>
+<li><b>Compare charge states.</b> For positive protonated ions, M = z × (M₀ m/z − 1.007276466621). Which clusters give the same neutral mass? If you supplied a prediction, the dashed line marks expected M₀ when in view. Count distinct charge states within tolerance and inspect outliers. Signed ppm uses observed minus expected mass, divided by expected mass and multiplied by one million.</li>
+<li><b>Investigate outliers.</b> Recheck charge and M₀ first. A neutral mass about 1.00335 Da above the others suggests a one-isotope offset. Try a lower threshold and check whether the extra peak fits the spacing and stands above noise. Consider co-elution, adducts or modifications. Record any uncertainty in Cluster notes. Mass agreement alone cannot establish identity or purity.</li>
+</ol>
+<details><summary>When should I use average mass?</summary>
+<p>Use monoisotopic mass when you can resolve the isotope peaks and support the M₀ assignment. There is no fixed mass cutoff. If the peaks are resolved but M₀ is too weak to assign, consider isotope modelling. For an unresolved envelope, use suitable deconvolution software and compare a reported average mass with a theoretical average mass.</p>
+<p>Average mass represents the abundance-weighted mean across the complete isotope distribution. The tallest peak or the mean of a few detected peaks can be misleading. This viewer tests monoisotopic assignments only.</p></details>
+<p>Drag to pan or use Shift + scroll to zoom. Zoom controls are also inside each cluster’s calculations.</p></details>
+<footer class="credit">IMB-MSP · The University of Queensland</footer>
+</main><div id="paper"></div>
+<script>/*APP*/</script></body></html>

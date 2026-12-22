@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+
+# Local analysis exports
+offline-peptide-isotope-explorer-*.json
